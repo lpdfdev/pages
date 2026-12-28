@@ -1,4 +1,4 @@
-#:package Lpdfio.Lpdf@0.36.0
+#:package Lpdf@0.41.0
 #:property PublishAot=false
 
 using System.Globalization;

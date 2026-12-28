@@ -52,7 +52,7 @@ A Factur-X invoice, called ZUGFeRD in Germany, is one PDF that holds an invoice 
 
 ::: sdk dotnet
 - The .NET 10 SDK or later, which runs a single `.cs` file with `dotnet run`. The Lpdf package itself needs .NET 8 or later.
-- Lpdf 0.36 or later. Each script names it on its first line, `#:package Lpdfio.Lpdf@0.36.0`, and `dotnet run` fetches it from NuGet: there is nothing to install.
+- Lpdf 0.41 or later. Each script names it on its first line, `#:package Lpdf@0.41.0`, and `dotnet run` fetches it from NuGet: there is nothing to install.
 :::
 
 ::: sdk php
@@ -348,7 +348,7 @@ mvn -q compile exec:java -Dexec.mainClass=MakeInvoice
 The script, [MakeInvoice.cs](../files/csharp/MakeInvoice.cs):
 
 ```csharp title="MakeInvoice.cs"
-#:package Lpdfio.Lpdf@0.36.0
+#:package Lpdf@0.41.0
 #:property PublishAot=false
 
 using System.Globalization;
@@ -1005,7 +1005,7 @@ Java has no spread, so the script's own `nodes(…)` joins single nodes and list
 The script, [MakeInvoiceCode.cs](../files/csharp/MakeInvoiceCode.cs):
 
 ```csharp title="MakeInvoiceCode.cs"
-#:package Lpdfio.Lpdf@0.36.0
+#:package Lpdf@0.41.0
 #:property PublishAot=false
 
 using System.Globalization;

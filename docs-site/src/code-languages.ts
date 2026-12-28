@@ -41,7 +41,7 @@ export const CODE_LANGUAGES: CodeLanguage[] = [
         id: 'dotnet',
         label: 'C#',
         github: 'https://github.com/lpdfio/lpdf-dotnet',
-        registry: { name: 'NuGet', url: 'https://www.nuget.org/packages/Lpdfio.Lpdf' },
+        registry: { name: 'NuGet', url: 'https://www.nuget.org/packages/Lpdf' },
     },
     {
         id: 'php',
