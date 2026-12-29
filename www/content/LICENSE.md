@@ -13,8 +13,8 @@ License inquiries: license@lpdf.io
 In order to get any license under these terms, you must agree to them as
 both strict obligations and conditions to all your licenses.
 
-If you agree to these terms for an organization, such as the company you
-work for, you represent to the licensor that you have legal authority to
+A person who agrees to these terms for an organization, such as the company
+they work for, represents to the licensor that they have legal authority to
 bind that organization.
 
 ## 2. Copyright License
