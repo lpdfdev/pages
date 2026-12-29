@@ -285,7 +285,7 @@ Gradle takes the same range: `implementation("io.lpdf:lpdf:[0.33.0,0.34.0)")`.
 ## Install
 
 ```bash
-dotnet add package Lpdfio.Lpdf
+dotnet add package Lpdf
 ```
 
 ## Create PDF
@@ -343,10 +343,10 @@ await File.WriteAllBytesAsync("hello.pdf", pdf);
 
 ## Versioning
 
-The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.22.3` runs engine `0.22`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes, use a version range:
+The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.41.3` runs engine `0.41`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes, use a version range:
 
 ```xml
-<PackageReference Include="Lpdfio.Lpdf" Version="[0.22.0,0.23.0)" />
+<PackageReference Include="Lpdf" Version="[0.41.0,0.42.0)" />
 ```
 
 :::
