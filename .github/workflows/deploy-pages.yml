@@ -166,17 +166,20 @@ jobs:
           publish_dir: _site/
           force_orphan: true
 
-  deploy-prod:
-    name: Deploy to prod (GitHub Pages) ${{ needs.build.outputs.revision }}
+  # Prod is two jobs. This one sets the prod stage and uploads the site for GitHub Pages right after
+  # pre; deploy-prod, behind the approval, only deploys that upload, by the name this job gives it.
+  # Pages are deployed by naming an upload of the run, and the run's list can show a new upload a
+  # moment late, so the deploy doesn't run straight after the upload in one job. The name carries
+  # the run attempt: a run keeps every attempt's uploads, and deploy-pages refuses two of one name,
+  # so a re-run of the deploy alone finds this job's upload, and a re-run of every job makes its
+  # own. Kept 30 days, the longest an approval can wait.
+  prepare-prod:
+    name: Prepare prod (GitHub Pages) ${{ needs.build.outputs.revision }}
     if: github.event_name != 'pull_request'
     needs: [build, deploy-pre]
     runs-on: ubuntu-24.04
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: production
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact: github-pages-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v5
 
@@ -192,9 +195,25 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site/
+          retention-days: 30
           # Keeps .nojekyll, as for pre: upload-pages-artifact leaves out dotfiles since v4.
           include-hidden-files: true
 
+  deploy-prod:
+    name: Deploy to prod (GitHub Pages) ${{ needs.build.outputs.revision }}
+    if: github.event_name != 'pull_request'
+    needs: [build, prepare-prod]
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@v5
         id: deployment
+        with:
+          artifact_name: ${{ needs.prepare-prod.outputs.artifact }}
