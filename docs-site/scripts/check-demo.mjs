@@ -4,7 +4,7 @@
 //
 // The demo loads its engine, its glue and the viewer at runtime, from files beside its script. A file that isn't
 // where the code looks for it builds and deploys fine, and the demo shows an error only in the visitor's browser. That
-// is how a browser.js built from lpdf-js main, which looks for the engine in a wasm/ folder, went to lpdf.io with the
+// is how a browser.js built from lpdf-js main, which looks for the engine in a wasm/ folder, went to lpdf.dev with the
 // engine beside it. check-demo-engine.mjs reads the files; this runs them.
 //
 // Every request outside the local server is answered with nothing, so the analytics never runs. On a failure it prints

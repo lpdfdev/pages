@@ -45,7 +45,7 @@ const SDK_LABELS = { js: 'JavaScript', python: 'Python', java: 'Java', dotnet: '
 // one API: the attribute classes and constants of each follow lpdf.xsd, so the code reads alike in every language.
 // Two checks stand behind the code. Each SDK's CI has the generator write the code of every fixture of core and of a
 // document for every attribute and every value of an enumeration of the schema (one value of the others), builds it
-// with the SDK, and fails when it renders another PDF than the XML (scripts/check-codegen-sdk.mjs in lpdfio/lpdf). It
+// with the SDK, and fails when it renders another PDF than the XML (scripts/check-codegen-sdk.mjs in lpdfdev/lpdf). It
 // leaves out what the generator cannot write, which is data binding, and what the engine ignores. So a
 // name an SDK lacks is found for nearly every attribute, not only where an example uses it. scripts/check-codegen.mjs
 // here runs the JavaScript of every XML example in these docs with the JS SDK and fails on the same terms, on every

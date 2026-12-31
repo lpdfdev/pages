@@ -27,15 +27,15 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /**
  * The SDKs, in the order the docs list them (docs-site/src/code-languages.ts), which the guides' switch and links follow. `id` is
- * the section id, `slug` the page's folder name, `repo` and `registry` where the code and the package are (the links of lpdf.io's
+ * the section id, `slug` the page's folder name, `repo` and `registry` where the code and the package are (the links of lpdf.dev's
  * front page).
  */
 const SDKS = [
-    { id: 'js', slug: 'javascript', language: 'JavaScript', repo: 'https://github.com/lpdfio/lpdf-js', registry: { name: 'npm', url: 'https://www.npmjs.com/package/@lpdfio/lpdf' }, names: { createdOn: 'createdOn', invoiceMap: 'invoiceMap', generatePdf: 'generatePdf' } },
-    { id: 'python', slug: 'python', language: 'Python', repo: 'https://github.com/lpdfio/lpdf-python', registry: { name: 'PyPI', url: 'https://pypi.org/project/lpdfio-lpdf/' }, names: { createdOn: 'created_on', invoiceMap: 'invoice_map', generatePdf: 'generate_pdf' } },
-    { id: 'java', slug: 'java', language: 'Java', repo: 'https://github.com/lpdfio/lpdf-java', registry: { name: 'Maven Central', url: 'https://central.sonatype.com/artifact/io.lpdf/lpdf' }, names: { createdOn: 'createdOn', invoiceMap: 'invoiceMap', generatePdf: 'generatePdf' } },
-    { id: 'dotnet', slug: 'csharp', language: 'C#', repo: 'https://github.com/lpdfio/lpdf-dotnet', registry: { name: 'NuGet', url: 'https://www.nuget.org/packages/Lpdf' }, names: { createdOn: 'CreatedOn', invoiceMap: 'InvoiceMap', generatePdf: 'GeneratePdf' } },
-    { id: 'php', slug: 'php', language: 'PHP', repo: 'https://github.com/lpdfio/lpdf-php', registry: { name: 'Packagist', url: 'https://packagist.org/packages/lpdfio/lpdf' }, names: { createdOn: 'createdOn', invoiceMap: 'invoiceMap', generatePdf: 'generatePdf' } },
+    { id: 'js', slug: 'javascript', language: 'JavaScript', repo: 'https://github.com/lpdfdev/lpdf-js', registry: { name: 'npm', url: 'https://www.npmjs.com/package/@lpdfdev/lpdf' }, names: { createdOn: 'createdOn', invoiceMap: 'invoiceMap', generatePdf: 'generatePdf' } },
+    { id: 'python', slug: 'python', language: 'Python', repo: 'https://github.com/lpdfdev/lpdf-python', registry: { name: 'PyPI', url: 'https://pypi.org/project/lpdf/' }, names: { createdOn: 'created_on', invoiceMap: 'invoice_map', generatePdf: 'generate_pdf' } },
+    { id: 'java', slug: 'java', language: 'Java', repo: 'https://github.com/lpdfdev/lpdf-java', registry: { name: 'Maven Central', url: 'https://central.sonatype.com/artifact/dev.lpdf/lpdf' }, names: { createdOn: 'createdOn', invoiceMap: 'invoiceMap', generatePdf: 'generatePdf' } },
+    { id: 'dotnet', slug: 'csharp', language: 'C#', repo: 'https://github.com/lpdfdev/lpdf-dotnet', registry: { name: 'NuGet', url: 'https://www.nuget.org/packages/Lpdf' }, names: { createdOn: 'CreatedOn', invoiceMap: 'InvoiceMap', generatePdf: 'GeneratePdf' } },
+    { id: 'php', slug: 'php', language: 'PHP', repo: 'https://github.com/lpdfdev/lpdf-php', registry: { name: 'Packagist', url: 'https://packagist.org/packages/lpdfdev/lpdf' }, names: { createdOn: 'createdOn', invoiceMap: 'invoiceMap', generatePdf: 'generatePdf' } },
 ];
 
 const SDK_SECTION = /^::: sdk (\w+)\n([\s\S]*?)^:::[ \t]*$\n?/gm;
@@ -143,8 +143,8 @@ function languageSwitch(current, written)
 
 /** The VS Code extension's two listings: Microsoft's marketplace, and Open VSX, which VS Code's forks (VSCodium, Cursor) read. */
 const EXTENSION = {
-    marketplace: 'https://marketplace.visualstudio.com/items?itemName=lpdfio.lpdf',
-    openVsx: 'https://open-vsx.org/extension/lpdfio/lpdf',
+    marketplace: 'https://marketplace.visualstudio.com/items?itemName=lpdfdev.lpdf',
+    openVsx: 'https://open-vsx.org/extension/lpdfdev/lpdf',
 };
 
 /**

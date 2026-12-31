@@ -3,7 +3,7 @@ title: "Create a Factur-X / ZUGFeRD invoice PDF from its XML in {{language}}"
 description: "Turn the XML your accounting software writes into a Factur-X / ZUGFeRD PDF/A-3 invoice in {{language}} with Lpdf: one template, one call, then a check."
 ---
 
-A Factur-X invoice, called ZUGFeRD in Germany, is one PDF that holds an invoice twice: as pages people read, and as XML that accounting software reads. France and Germany accept it as an electronic invoice. Your accounting software, or an e-invoice library, already writes the XML. This guide turns that XML into the Factur-X PDF with [Lpdf](https://lpdf.io/): a template for the look, and one call.
+A Factur-X invoice, called ZUGFeRD in Germany, is one PDF that holds an invoice twice: as pages people read, and as XML that accounting software reads. France and Germany accept it as an electronic invoice. Your accounting software, or an e-invoice library, already writes the XML. This guide turns that XML into the Factur-X PDF with [Lpdf](https://lpdf.dev/): a template for the look, and one call.
 
 ## What you get
 
@@ -17,35 +17,35 @@ A Factur-X invoice, called ZUGFeRD in Germany, is one PDF that holds an invoice 
 
 ::: sdk js
 - Node.js 20 or later
-- Lpdf 0.36 or later:
+- Lpdf 0.42 or later:
 
   ```sh
-  npm install @lpdfio/lpdf
+  npm install @lpdfdev/lpdf
   ```
 :::
 
 ::: sdk python
 - Python 3.11 or later
-- Lpdf 0.36 or later, in a virtual environment:
+- Lpdf 0.42 or later, in a virtual environment:
 
   ```sh
   python3 -m venv .venv
   source .venv/bin/activate    # on Windows: .venv\Scripts\activate
-  pip install lpdfio-lpdf
+  pip install lpdf
   ```
 
-  Or `pip install -r requirements.txt`, with [requirements.txt](../files/python/requirements.txt), which pins 0.36.0.
+  Or `pip install -r requirements.txt`, with [requirements.txt](../files/python/requirements.txt), which pins 0.42.0.
 :::
 
 ::: sdk java
 - Java 17 or later, and [Maven](https://maven.apache.org/)
-- Lpdf 0.36 or later, which Maven fetches from Maven Central on the first run. Save [pom.xml](../files/java/pom.xml) in your folder: it sets up both scripts, and holds this dependency:
+- Lpdf 0.42 or later, which Maven fetches from Maven Central on the first run. Save [pom.xml](../files/java/pom.xml) in your folder: it sets up both scripts, and holds this dependency:
 
   ```xml
   <dependency>
-      <groupId>io.lpdf</groupId>
+      <groupId>dev.lpdf</groupId>
       <artifactId>lpdf</artifactId>
-      <version>0.36.0</version>
+      <version>0.42.0</version>
   </dependency>
   ```
 :::
@@ -58,10 +58,10 @@ A Factur-X invoice, called ZUGFeRD in Germany, is one PDF that holds an invoice 
 ::: sdk php
 - PHP 8.2 or later, with the DOM extension (`ext-dom`; on Debian and Ubuntu it is the `php-xml` package), and [Composer](https://getcomposer.org/)
 - A way for Lpdf to run its engine, which the package picks itself: PHP's FFI extension (`ext-ffi`), on Linux with glibc 2.17 or newer, or the [`wasmtime`](https://wasmtime.dev) program on your `PATH`, everywhere else, such as macOS and Windows
-- Lpdf 0.36 or later:
+- Lpdf 0.42 or later:
 
   ```sh
-  composer require lpdfio/lpdf
+  composer require lpdfdev/lpdf
   ```
 :::
 
@@ -201,7 +201,7 @@ The script reads the XML and makes the PDF in one call. `format` writes the valu
 The script, [make-invoice.mjs](../files/javascript/make-invoice.mjs):
 
 ```javascript title="make-invoice.mjs"
-import { L, LCrossIndustryInvoice } from '@lpdfio/lpdf'
+import { L, LCrossIndustryInvoice } from '@lpdfdev/lpdf'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 // The invoice's XML, as your accounting software wrote it. Any file name works.
@@ -286,11 +286,11 @@ python make_invoice.py
 The script, [MakeInvoice.java](../files/java/MakeInvoice.java):
 
 ```java title="MakeInvoice.java"
-import io.lpdf.EngineOptions;
-import io.lpdf.GeneratePdfOptions;
-import io.lpdf.InvoiceFormat;
-import io.lpdf.L;
-import io.lpdf.LCrossIndustryInvoice;
+import dev.lpdf.EngineOptions;
+import dev.lpdf.GeneratePdfOptions;
+import dev.lpdf.InvoiceFormat;
+import dev.lpdf.L;
+import dev.lpdf.LCrossIndustryInvoice;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -452,7 +452,7 @@ Builders have no binding attributes, so the values come from code. The invoice's
 The script, [make-invoice-code.mjs](../files/javascript/make-invoice-code.mjs):
 
 ```javascript title="make-invoice-code.mjs"
-import { L, NoAttr, LCrossIndustryInvoice } from '@lpdfio/lpdf'
+import { L, NoAttr, LCrossIndustryInvoice } from '@lpdfdev/lpdf'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 // The invoice's XML, as your accounting software wrote it. Any file name works.
@@ -793,28 +793,28 @@ It writes `invoice-2026-0412-code.pdf`, which renders the same page as step 2's 
 The script, [MakeInvoiceCode.java](../files/java/MakeInvoiceCode.java):
 
 ```java title="MakeInvoiceCode.java"
-import static io.lpdf.L.NoAttr;
+import static dev.lpdf.L.NoAttr;
 
-import io.lpdf.ColumnAttr;
-import io.lpdf.DividerAttr;
-import io.lpdf.DocumentAssets;
-import io.lpdf.DocumentAttr;
-import io.lpdf.DocumentMeta;
-import io.lpdf.EngineOptions;
-import io.lpdf.ExtractInvoiceDataOptions;
-import io.lpdf.FontAttr;
-import io.lpdf.GeneratePdfOptions;
-import io.lpdf.ImageAttr;
-import io.lpdf.ImgAttr;
-import io.lpdf.InvoiceFormat;
-import io.lpdf.L;
-import io.lpdf.LCrossIndustryInvoice;
-import io.lpdf.LayoutAttr;
-import io.lpdf.Node;
-import io.lpdf.RowAttr;
-import io.lpdf.TableAttr;
-import io.lpdf.TdAttr;
-import io.lpdf.TextAttr;
+import dev.lpdf.ColumnAttr;
+import dev.lpdf.DividerAttr;
+import dev.lpdf.DocumentAssets;
+import dev.lpdf.DocumentAttr;
+import dev.lpdf.DocumentMeta;
+import dev.lpdf.EngineOptions;
+import dev.lpdf.ExtractInvoiceDataOptions;
+import dev.lpdf.FontAttr;
+import dev.lpdf.GeneratePdfOptions;
+import dev.lpdf.ImageAttr;
+import dev.lpdf.ImgAttr;
+import dev.lpdf.InvoiceFormat;
+import dev.lpdf.L;
+import dev.lpdf.LCrossIndustryInvoice;
+import dev.lpdf.LayoutAttr;
+import dev.lpdf.Node;
+import dev.lpdf.RowAttr;
+import dev.lpdf.TableAttr;
+import dev.lpdf.TdAttr;
+import dev.lpdf.TextAttr;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -1377,7 +1377,7 @@ The XML's content is yours. Lpdf checks what reading it needs, and not its sums,
 
 ## Your own names
 
-The names in the template come from Lpdf's default map, which has the values EN 16931 numbers but the parties' identifiers BT-29, BT-46, BT-60 and BT-71, what a line may hold several of, and an attached file's content: see [The default invoice map](https://lpdf.io/docs/invoice-map/). For names of your own, or a prefix in your language, such as `rechnung:verkaeufer.name`, start a map from the default map and pass it as `{{invoiceMap}}`.
+The names in the template come from Lpdf's default map, which has the values EN 16931 numbers but the parties' identifiers BT-29, BT-46, BT-60 and BT-71, what a line may hold several of, and an attached file's content: see [The default invoice map](https://lpdf.dev/docs/invoice-map/). For names of your own, or a prefix in your language, such as `rechnung:verkaeufer.name`, start a map from the default map and pass it as `{{invoiceMap}}`.
 
 ::: sdk js
 Start from `LCrossIndustryInvoice.defaultInvoiceMap()`. The values themselves, as plain data, are what `LCrossIndustryInvoice.extractInvoiceData(invoiceXml, { format })` returns, for a document built in code, as in step 3, or to name the output file.
@@ -1430,11 +1430,11 @@ Leaving out `CreatedOn` does not compile, since it is a `required` member of `Ge
 Leaving out `createdOn` is an `ArgumentCountError`, since `GeneratePdfOptions` requires it: pass it, as step 2 does.
 :::
 
-All of them are listed under [Factur-X / ZUGFeRD, what it checks](https://lpdf.io/docs/factur-x-zugferd/#what-it-checks).
+All of them are listed under [Factur-X / ZUGFeRD, what it checks](https://lpdf.dev/docs/factur-x-zugferd/#what-it-checks).
 
 ## Next
 
-- [Factur-X / ZUGFeRD, from the invoice XML](https://lpdf.io/docs/factur-x-zugferd/#from-the-invoice-xml): the map, the format functions, a document built in code
-- [Factur-X / ZUGFeRD, attach the XML yourself](https://lpdf.io/docs/factur-x-zugferd/#attach-the-xml-yourself): an XML you fill the pages for yourself, `facturx-strict`
-- [PDF/A](https://lpdf.io/docs/pdfa/): the levels, and what a PDF/A file can't hold
+- [Factur-X / ZUGFeRD, from the invoice XML](https://lpdf.dev/docs/factur-x-zugferd/#from-the-invoice-xml): the map, the format functions, a document built in code
+- [Factur-X / ZUGFeRD, attach the XML yourself](https://lpdf.dev/docs/factur-x-zugferd/#attach-the-xml-yourself): an XML you fill the pages for yourself, `facturx-strict`
+- [PDF/A](https://lpdf.dev/docs/pdfa/): the levels, and what a PDF/A file can't hold
 - This guide in {{otherGuides}}

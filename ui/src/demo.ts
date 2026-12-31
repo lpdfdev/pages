@@ -1,7 +1,7 @@
 /**
  * demo.ts
  *
- * Live interactive demo component for lpdf.io home page.
+ * Live interactive demo component for lpdf.dev home page.
  * - Lit 3 LitElement with light DOM (no shadow DOM)
  * - Redux Toolkit for state management
  * - the PDF viewer of the VS Code extension, in an iframe (viewer/index.html), for PDF display

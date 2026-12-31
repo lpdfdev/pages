@@ -14,15 +14,15 @@ Wraps any layout content in a clickable hyperlink. The link is active in PDF vie
 ## Text link
 
 ```xml
-<link href="https://lpdf.io">
-  <text color="#1a73e8" font-size="m">Visit lpdf.io</text>
+<link href="https://lpdf.dev">
+  <text color="#1a73e8" font-size="m">Visit lpdf.dev</text>
 </link>
 ```
 
 ## Image link
 
 ```xml
-<link href="https://lpdf.io">
+<link href="https://lpdf.dev">
   <img name="logo" width="80pt"/>
 </link>
 ```

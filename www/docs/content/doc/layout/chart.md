@@ -398,7 +398,7 @@ A chart is a leaf, as an image is: it takes no `padding`, `background` or `borde
 The builders have a `chart` that holds `LChart.series` and `LChart.category`, and each category holds an `LChart.value`, in the language's case. `ChartType` names the kinds: `ChartType.Bar`, `ChartType.Line`, `ChartType.Area`, `ChartType.Pie`, `ChartType.Donut` and `ChartType.Sparkline`. A builder has no data binding, so the program turns its own list into categories. `LChart.value` takes one number, written in full with no culture's marks and no exponent, or a string that is a number, such as `'0.250'`, whose decimals a value label keeps. No number is no value.
 
 ```js
-import { L, LChart, NoAttr, ChartType } from '@lpdfio/lpdf'
+import { L, LChart, NoAttr, ChartType } from '@lpdfdev/lpdf'
 
 const chart = L.chart({ type: ChartType.Bar, height: '160pt', prefix: '$' },
   months.map((month) => LChart.category({ label: month.name }, [LChart.value(NoAttr, [month.revenue])])))

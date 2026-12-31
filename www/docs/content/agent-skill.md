@@ -21,16 +21,16 @@ The skill is a folder in the [Agent Skills](https://agentskills.io) format, whic
 With the GitHub CLI, which asks which agent the skill is for; `--agent claude-code` answers it for Claude Code:
 
 ```bash
-gh skill install lpdfio/lpdf-skills lpdf
+gh skill install lpdfdev/lpdf-skills lpdf
 ```
 
 Or with the `skills` command, which puts the skill where each agent looks:
 
 ```bash
-npx skills add lpdfio/lpdf-skills --skill lpdf
+npx skills add lpdfdev/lpdf-skills --skill lpdf
 ```
 
-Or copy the [lpdf folder](https://github.com/lpdfio/lpdf-skills/tree/main/skills/lpdf) of `lpdfio/lpdf-skills` into your agent's skills folder, such as `.claude/skills/` in your project for Claude Code.
+Or copy the [lpdf folder](https://github.com/lpdfdev/lpdf-skills/tree/main/skills/lpdf) of `lpdfdev/lpdf-skills` into your agent's skills folder, such as `.claude/skills/` in your project for Claude Code.
 
 Each installs into your project, so the skill goes with its repository. `gh skill install --scope user` and `npx skills add -g` install it for all your projects.
 
@@ -39,7 +39,7 @@ Each installs into your project, so the skill goes with its repository. `gh skil
 What the skill has the agent do each time:
 
 1. Write or change the XML. For a template, a JSON file of sample data beside it, shaped like your model.
-2. Render it with the [lpdf command](?p=install#command-line): `npx @lpdfio/lpdf convert --input invoice.xml --data invoice.json --output invoice.pdf`. An error names the element, its line and column, and what fits there, and the agent fixes it and renders again.
+2. Render it with the [lpdf command](?p=install#command-line): `npx @lpdfdev/lpdf convert --input invoice.xml --data invoice.json --output invoice.pdf`. An error names the element, its line and column, and what fits there, and the agent fixes it and renders again.
 3. Look at every page of the PDF and check it against what you asked: text that runs over or is cut, labels shortened, page breaks, alignment, anything missing.
 4. Tell you what changed. Open the PDF, or watch the XML in the [VS Code extension](?p=vscode)'s live preview.
 5. Render the document from your app with the SDK of its language. Asked for code in place of the XML, the agent writes it with `lpdf codegen`.
@@ -48,7 +48,7 @@ The command needs Node.js 20 or later, whatever language your app is in. Without
 
 ## Update
 
-The skill in `lpdfio/lpdf-skills` is the one of the latest Lpdf release. To update an installed copy:
+The skill in `lpdfdev/lpdf-skills` is the one of the latest Lpdf release. To update an installed copy:
 
 ```bash
 gh skill update lpdf

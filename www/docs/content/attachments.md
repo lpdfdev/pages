@@ -42,7 +42,7 @@ The bytes of a file come as an image's do. The SDK reads `src`, relative to the 
 ::: sdk js
 
 ```javascript
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const pdf = await L.engine()
@@ -70,8 +70,8 @@ Path('invoice.pdf').write_bytes(pdf)
 ::: sdk java
 
 ```java
-import io.lpdf.EngineOptions;
-import io.lpdf.L;
+import dev.lpdf.EngineOptions;
+import dev.lpdf.L;
 import java.nio.file.Files;
 import java.nio.file.Path;
 

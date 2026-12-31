@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.lpdf.guide</groupId>
+    <groupId>dev.lpdf.guide</groupId>
     <artifactId>factur-x</artifactId>
     <version>1.0.0</version>
 
@@ -15,9 +15,9 @@
 
     <dependencies>
         <dependency>
-            <groupId>io.lpdf</groupId>
+            <groupId>dev.lpdf</groupId>
             <artifactId>lpdf</artifactId>
-            <version>0.36.0</version>
+            <version>0.42.0</version>
         </dependency>
     </dependencies>
 

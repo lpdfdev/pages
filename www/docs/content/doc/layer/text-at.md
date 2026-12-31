@@ -72,7 +72,7 @@ The text's box is its natural width, or `width`, by the lines drawn × `font-siz
 <layer page="each">
   <text-at anchor="bottom-center" y="-18pt" width="400pt" max-lines="2" align="center"
            font-size="9pt" color="#aaaaaa">
-    lpdf.io — Confidential. This note is centred at the foot of the page, and a second line grows upwards from there.
+    lpdf.dev — Confidential. This note is centred at the foot of the page, and a second line grows upwards from there.
   </text-at>
 </layer>
 ```

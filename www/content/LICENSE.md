@@ -1,12 +1,12 @@
 # Lpdf License
 
-Version of 2026-12-29
+Version of 2026-12-31
 
-Required Notice: Copyright © 2026 Codesense LLC (https://lpdf.io)
+Required Notice: Copyright © 2026 Codesense LLC (https://lpdf.dev)
 
-<https://lpdf.io/license/2026-12-29/>
+<https://lpdf.dev/license/2026-12-31/>
 
-License inquiries: license@lpdf.io
+License inquiries: license@lpdf.dev
 
 ## 1. Acceptance
 
@@ -245,8 +245,8 @@ covers.
 No purpose is a permitted purpose, under any license, if it involves
 providing to anyone outside your company any product that competes with the
 software, unless a separate written agreement with the licensor allows it.
-To ask for one, write to license@lpdf.io. Software a client commissions from
-you counts as the client's own for this section (section 10).
+To ask for one, write to license@lpdf.dev. Software a client commissions
+from you counts as the client's own for this section (section 10).
 
 ## 12. Competition
 

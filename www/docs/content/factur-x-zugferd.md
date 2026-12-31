@@ -12,12 +12,12 @@ The XML is a Cross Industry Invoice, the format every Factur-X and ZUGFeRD invoi
 
 ### One call
 
-`generatePdf` takes the engine, the template and the invoice's XML. The engine carries the fonts, the license key and the limits: the invoice is read, and the PDF rendered, each within its timeout and memory cap. In JavaScript, `LCrossIndustryInvoice` comes from `@lpdfio/lpdf`, not from `@lpdfio/lpdf/browser`.
+`generatePdf` takes the engine, the template and the invoice's XML. The engine carries the fonts, the license key and the limits: the invoice is read, and the PDF rendered, each within its timeout and memory cap. In JavaScript, `LCrossIndustryInvoice` comes from `@lpdfdev/lpdf`, not from `@lpdfdev/lpdf/browser`.
 
 ::: sdk js
 
 ```javascript
-import { L, LCrossIndustryInvoice } from '@lpdfio/lpdf'
+import { L, LCrossIndustryInvoice } from '@lpdfdev/lpdf'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const pdf = await LCrossIndustryInvoice.generatePdf(L.engine(), readFileSync('invoice-template.xml', 'utf8'), {
@@ -51,10 +51,10 @@ Path('invoice-2026-0412.pdf').write_bytes(pdf)
 ::: sdk java
 
 ```java
-import io.lpdf.EngineOptions;
-import io.lpdf.GeneratePdfOptions;
-import io.lpdf.L;
-import io.lpdf.LCrossIndustryInvoice;
+import dev.lpdf.EngineOptions;
+import dev.lpdf.GeneratePdfOptions;
+import dev.lpdf.L;
+import dev.lpdf.LCrossIndustryInvoice;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
@@ -226,7 +226,7 @@ pdf = LCrossIndustryInvoice.generate_pdf(L.engine(), template, invoice_xml=invoi
 ::: sdk java
 
 ```java
-import io.lpdf.InvoiceFormat;
+import dev.lpdf.InvoiceFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -307,7 +307,7 @@ print(invoice_data['seller']['name'], invoice_data['totals']['gross'])
 ::: sdk java
 
 ```java
-import io.lpdf.ExtractInvoiceDataOptions;
+import dev.lpdf.ExtractInvoiceDataOptions;
 
 Map<String, Object> invoiceData = LCrossIndustryInvoice.extractInvoiceData(invoiceXml, new ExtractInvoiceDataOptions().format(format));
 var seller = (Map<String, Object>) invoiceData.get("seller");
@@ -461,7 +461,7 @@ The invoice's XML is loaded as any attachment is, and the render gives its date.
 ::: sdk js
 
 ```javascript
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const pdf = await L.engine()
@@ -490,9 +490,9 @@ Path('invoice-2026-0412.pdf').write_bytes(pdf)
 ::: sdk java
 
 ```java
-import io.lpdf.EngineOptions;
-import io.lpdf.L;
-import io.lpdf.RenderOptions;
+import dev.lpdf.EngineOptions;
+import dev.lpdf.L;
+import dev.lpdf.RenderOptions;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;

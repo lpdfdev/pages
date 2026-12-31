@@ -1,4 +1,4 @@
-// Stands in, for the viewer page of the demo on lpdf.io, for what VS Code gives a webview. Written by
+// Stands in, for the viewer page of the demo on lpdf.dev, for what VS Code gives a webview. Written by
 // scripts/build-demo-viewer.mjs of the lpdf repository; do not edit it here.
 //
 // lpdf-host.mjs talks to the extension host through acquireVsCodeApi(). Here the page is in an iframe of the

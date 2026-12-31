@@ -2,7 +2,7 @@
    orange for the marks that say "Lpdf". */
 
 /* The wordmark face, used only in the site title. Radley is published as a regular only, so
-   the descriptor says 400 and the title's 600 is thickened by the browser, as on lpdf.io. */
+   the descriptor says 400 and the title's 600 is thickened by the browser, as on lpdf.dev. */
 @font-face {
     font-family: 'Radley';
     src: url('../fonts/Radley-Regular.ttf') format('truetype');
@@ -12,7 +12,7 @@
 }
 
 /* ── Header ──
-   Two rows fixed at the top. The header proper is 3rem at every width, the same as lpdf.io's,
+   Two rows fixed at the top. The header proper is 3rem at every width, the same as lpdf.dev's,
    with a 2rem search field. Under it is the pre-release notice (src/components/header.astro),
    one line, or two on a phone. Starlight derives the page offsets from --sl-nav-height, which
    is therefore the height of both rows; the header's own height and the mobile menu button,
@@ -101,12 +101,12 @@ site-search button[data-open-modal] {
 }
 
 /* ── Surfaces and text ──
-   Starlight's greys lean blue (hue 224). These are the same lightness steps in lpdf.io's cool
+   Starlight's greys lean blue (hue 224). These are the same lightness steps in lpdf.dev's cool
    neutral, OKLCH hue 258 at chroma 0.008, and reuse its tokens where one fits: the dark
-   header, sidebar and code are lpdf.io's --bg-alt, --bg and --bg-elev, and the light main and
+   header, sidebar and code are lpdf.dev's --bg-alt, --bg and --bg-elev, and the light main and
    sidebar are its --bg and --bg-alt.
 
-   Three surfaces per theme, about 2 points of OKLCH lightness apart, as on lpdf.io:
+   Three surfaces per theme, about 2 points of OKLCH lightness apart, as on lpdf.dev:
 
    dark   header and code #121519 · sidebar #171a1f · main #1d2024
    light  header and code #ffffff · sidebar #eef1f5 · main #f5f8fb
