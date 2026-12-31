@@ -1,4 +1,4 @@
-// The Lpdf guides as a Starlight site, served at lpdf.io/guides. The docs (the folder above) are the reference, laid out
+// The Lpdf guides as a Starlight site, served at lpdf.dev/guides. The docs (the folder above) are the reference, laid out
 // by feature; a guide is laid out by goal, so it is a site of its own, with the docs' header, theme and styles. It lives
 // in the docs site's folder to share its one install of Astro and Starlight: a second install would load Starlight twice
 // for the components it takes from the docs. See README.md, *Guides*.
@@ -7,7 +7,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-    site: 'https://lpdf.io',
+    site: 'https://lpdf.dev',
     base: '/guides',
     integrations: [
         starlight({
@@ -15,7 +15,7 @@ export default defineConfig({
             description: 'Step-by-step guides that build one real thing with Lpdf, in the SDK you use.',
             favicon: '/favicon.ico',
             head: [
-                // The same visit counter the static pages of lpdf.io carry (www/assets/js/analytics.js).
+                // The same visit counter the static pages of lpdf.dev carry (www/assets/js/analytics.js).
                 {
                     tag: 'script',
                     attrs: {
@@ -25,8 +25,8 @@ export default defineConfig({
                     },
                 },
                 // Starlight gives a page no image, though its twitter:card asks for a large one, so a shared link would show
-                // none. The pages of lpdf.io share this one (sitemap.yaml's og_image).
-                { tag: 'meta', attrs: { property: 'og:image', content: 'https://lpdf.io/assets/images/og-default.png' } },
+                // none. The pages of lpdf.dev share this one (sitemap.yaml's og_image).
+                { tag: 'meta', attrs: { property: 'og:image', content: 'https://lpdf.dev/assets/images/og-default.png' } },
                 { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
                 { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
             ],

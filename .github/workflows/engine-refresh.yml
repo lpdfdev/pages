@@ -1,7 +1,7 @@
 name: Engine refresh
 run-name: "${{ github.event_name == 'repository_dispatch' && format('{0} {1}: take the engine into the docs', github.event.action == 'core-rc' && 'RC' || 'Release', github.event.client_payload.version) || format('By hand: take the engine of {0} into the docs', inputs.version) }}"
 
-# Answers core's `core-rc` and `core-release` dispatches (Lpdf-devcycle.md §4.2 in lpdfio/lpdf). The docs
+# Answers core's `core-rc` and `core-release` dispatches (Lpdf-devcycle.md §4.2 in lpdfdev/lpdf). The docs
 # examples and the demo run on the engine copy in this repo, so a docs PR for a new feature fails its
 # check until the copy has the feature. This takes the engine, the demo's browser bundle built with it
 # (lpdf-js `main`), the schema, the example files and the stamp of the core release into a PR
@@ -81,7 +81,7 @@ jobs:
       - name: Check out core at the tag
         uses: actions/checkout@v5
         with:
-          repository: lpdfio/lpdf
+          repository: lpdfdev/lpdf
           ref: refs/tags/${{ steps.version.outputs.tag }}
           path: _core
           fetch-depth: 0
@@ -146,12 +146,12 @@ jobs:
               git push --force-with-lease origin "$BRANCH"
 
           cat > "$RUNNER_TEMP/pr-template.md" <<'EOF'
-          The docs examples and the demo on lpdf.io run on the engine copy in this repo, so the copy moves with the engine they describe. This takes the copy of @TAG@ (@RELEASE@).
+          The docs examples and the demo on lpdf.dev run on the engine copy in this repo, so the copy moves with the engine they describe. This takes the copy of @TAG@ (@RELEASE@).
 
           ## What changes
 
           - `lpdf-web.js` and `lpdf_bg.wasm` of the release, in `ui/demo` and `www/assets/js/lpdf-demo`
-          - `browser.js` there, the demo's browser bundle: it holds a copy of the wasm glue, so it is built from lpdf-js `main` (commit [`@SDK@`](https://github.com/lpdfio/lpdf-js/commit/@SDK@)) with the release's engine files
+          - `browser.js` there, the demo's browser bundle: it holds a copy of the wasm glue, so it is built from lpdf-js `main` (commit [`@SDK@`](https://github.com/lpdfdev/lpdf-js/commit/@SDK@)) with the release's engine files
           - `lpdf.xsd` at the tag, in `www/schema` and `www/schema/1`
           - the default invoice map of `LCrossIndustryInvoice` at the tag, in `www/schema`, and the docs page of its names, as core's `sync-invoice-map` writes them
           - `THIRD_PARTY_LICENSES_ENGINE.txt`, the licenses of the crates the engine links, in `www/license`: the license page links to it
@@ -165,7 +165,7 @@ jobs:
           Opened by the Engine refresh workflow, which keeps this PR and its branch and updates them on each release candidate and release. A docs PR that failed on the older copy passes once this is merged and the PR is closed and reopened, which starts its checks again on a new merge with main.
           EOF
           sed -e "s|@TAG@|$CORE_TAG|g" \
-              -e "s|@RELEASE@|https://github.com/lpdfio/lpdf/releases/tag/$CORE_TAG|g" \
+              -e "s|@RELEASE@|https://github.com/lpdfdev/lpdf/releases/tag/$CORE_TAG|g" \
               -e "s|@SDK@|${LPDF_JS_COMMIT:?refresh-engine.sh sets the lpdf-js commit}|g" \
               "$RUNNER_TEMP/pr-template.md" > "$RUNNER_TEMP/pr-body.md"
 

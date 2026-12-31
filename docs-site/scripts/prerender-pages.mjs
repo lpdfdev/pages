@@ -1,4 +1,4 @@
-// Gives the pages of lpdf.io that a browser fills in with script their content as HTML too: the text of the
+// Gives the pages of lpdf.dev that a browser fills in with script their content as HTML too: the text of the
 // support and license pages, the tiers of the pricing page, and the links of the nav and the footer. A reader that
 // doesn't run script (Bing, a link preview, an AI crawler, a browser with script off) then gets the page instead of
 // an empty one.
@@ -29,11 +29,11 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { JSDOM, VirtualConsole, requestInterceptor } from 'jsdom';
 
-const ORIGIN = 'https://lpdf.io';
+const ORIGIN = 'https://lpdf.dev';
 const TAGS = ['site-nav', 'lpdf-footer', 'tier-card', 'md-html'];
 const ELEMENTS = new RegExp(`<(${TAGS.join('|')})\\b([^>]*)>\\s*</\\1>`, 'g');
 const DRAWN_SCRIPT = /<script defer src="[^"]*" data-prerendered-src="([^"]*)"><\/script>/;
-// Not pages of lpdf.io: the docs are Starlight's own HTML, and the rest are what the pages load.
+// Not pages of lpdf.dev: the docs are Starlight's own HTML, and the rest are what the pages load.
 const SKIP_FOLDERS = new Set(['docs', 'assets', 'content', 'schema']);
 const SETTLE_TIMEOUT_MS = 20000;
 

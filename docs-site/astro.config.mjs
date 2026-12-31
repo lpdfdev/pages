@@ -1,4 +1,4 @@
-// The Lpdf docs as a Starlight site, served at lpdf.io/docs. Content comes from ../www/docs/content
+// The Lpdf docs as a Starlight site, served at lpdf.dev/docs. Content comes from ../www/docs/content
 // through scripts/sync-content.mjs; see README.md.
 
 import { readFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ const exampleItems = JSON.parse(readFileSync(new URL('../www/docs/content/exampl
     .examples.map(({ id, label }) => ({ slug: `examples/${id}`, label }));
 
 export default defineConfig({
-    site: 'https://lpdf.io',
+    site: 'https://lpdf.dev',
     base: '/docs',
     integrations: [
         starlight({
@@ -20,7 +20,7 @@ export default defineConfig({
             description: 'Reference and guides for Lpdf: PDF as code on every platform.',
             favicon: '/favicon.ico',
             head: [
-                // The same visit counter the static pages of lpdf.io carry (www/assets/js/analytics.js).
+                // The same visit counter the static pages of lpdf.dev carry (www/assets/js/analytics.js).
                 {
                     tag: 'script',
                     attrs: {
@@ -30,8 +30,8 @@ export default defineConfig({
                     },
                 },
                 // Starlight gives a page no image, though its twitter:card asks for a large one, so a shared
-                // link would show none. The pages of lpdf.io share this one (sitemap.yaml's og_image).
-                { tag: 'meta', attrs: { property: 'og:image', content: 'https://lpdf.io/assets/images/og-default.png' } },
+                // link would show none. The pages of lpdf.dev share this one (sitemap.yaml's og_image).
+                { tag: 'meta', attrs: { property: 'og:image', content: 'https://lpdf.dev/assets/images/og-default.png' } },
                 { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
                 { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
             ],
@@ -47,7 +47,7 @@ export default defineConfig({
             customCss: ['./src/styles/lpdf.css'],
             // The docs as text for language models: /docs/llms.txt lists the texts, llms-full.txt is every page,
             // llms-small.txt is the pages without the examples and the reference, and each set below is one section.
-            // .github/assemble-site.sh copies llms.txt to the root of lpdf.io, where the convention looks for it.
+            // .github/assemble-site.sh copies llms.txt to the root of lpdf.dev, where the convention looks for it.
             plugins: [
                 starlightLlmsTxt({
                     projectName: 'Lpdf',
@@ -60,10 +60,10 @@ export default defineConfig({
                         + 'the docs is followed by the same document built in code in JavaScript, Python, Java, C# and '
                         + 'PHP, which `lpdf codegen` writes from the XML.',
                         '- What Lpdf supports, with the version each feature is in since, is listed in '
-                        + '[FEATURES.md](https://github.com/lpdfio/lpdf/blob/main/FEATURES.md). What it does not list '
+                        + '[FEATURES.md](https://github.com/lpdfdev/lpdf/blob/main/FEATURES.md). What it does not list '
                         + 'is not supported.',
                         '- For a coding agent, the agent skill teaches the format and a loop of rendering the '
-                        + 'document and looking at the PDF: [Agent skill](https://lpdf.io/docs/agent-skill/).',
+                        + 'document and looking at the PDF: [Agent skill](https://lpdf.dev/docs/agent-skill/).',
                     ].join('\n'),
                     customSets: [
                         {
@@ -200,7 +200,7 @@ export default defineConfig({
                         // rather than keep a copy.
                         {
                             label: 'Releases',
-                            link: 'https://github.com/lpdfio/lpdf/releases',
+                            link: 'https://github.com/lpdfdev/lpdf/releases',
                             attrs: { target: '_blank', rel: 'noopener noreferrer' },
                         },
                     ],

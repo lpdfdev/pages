@@ -6,9 +6,9 @@
 # and __CODESENSE_URL__ (check-sentinels.sh guards that), and so do the pages once assemble-site.sh has drawn
 # the footer's links into them. The portal and Terms, Privacy and Refunds are Codesense-wide, not lpdf's, so
 # they live on codesense.dev for every product (my.codesense.dev and codesense.dev); only the marketing site is
-# on lpdf.io.
+# on lpdf.dev.
 #
-# Prod carries no 'pre' anywhere: my.codesense.dev, codesense.dev, lpdf.io. Pre gets its own CNAME; prod keeps
+# Prod carries no 'pre' anywhere: my.codesense.dev, codesense.dev, lpdf.dev. Pre gets its own CNAME; prod keeps
 # the committed one.
 #
 # Usage: set-stage.sh <site-dir> pre|prod
@@ -26,12 +26,12 @@ fi
 case "$stage" in
     pre)
         portal=https://my-pre.codesense.dev
-        pages=https://pre.lpdf.io
+        pages=https://pre.lpdf.dev
         codesense=https://pre.codesense.dev
         ;;
     prod)
         portal=https://my.codesense.dev
-        pages=https://lpdf.io
+        pages=https://lpdf.dev
         codesense=https://codesense.dev
         ;;
     *)
@@ -52,7 +52,7 @@ grep -rl --null -E '__PORTAL_URL__|__PAGES_URL__|__CODESENSE_URL__' "$site" --in
 done || true
 
 if [ "$stage" = pre ]; then
-    echo "pre.lpdf.io" > "$site/CNAME"
+    echo "pre.lpdf.dev" > "$site/CNAME"
 fi
 
 # Pre must stay out of search results. Prod allows everything, as it did with no robots file, and
@@ -74,7 +74,7 @@ if [ "$stage" = prod ] && { grep -qE 'pre\.codesense\.dev|pre\.lpdf\.io' "${bund
     echo "::error::the prod site refers to a pre host"
     exit 1
 fi
-expected=$([ "$stage" = pre ] && echo pre.lpdf.io || echo lpdf.io)
+expected=$([ "$stage" = pre ] && echo pre.lpdf.dev || echo lpdf.dev)
 if [ "$(tr -d '[:space:]' < "$site/CNAME")" != "$expected" ]; then
     echo "::error file=$site/CNAME::CNAME is not $expected"
     exit 1
