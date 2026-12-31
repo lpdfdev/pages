@@ -27,7 +27,7 @@
 # engine-refresh.yml runs it when core publishes a release candidate or a release. To see what it
 # does, run it from the root of this repo with gh signed in:
 #
-#   .github/refresh-engine.sh v0.33.0-rc.8 <checkout of lpdfio/lpdf at that tag, with its history>
+#   .github/refresh-engine.sh v0.33.0-rc.8 <checkout of lpdfdev/lpdf at that tag, with its history>
 set -euo pipefail
 
 tag=${1:?usage: refresh-engine.sh <core tag> <core checkout>}
@@ -46,7 +46,7 @@ mkdir -p "$engine"
 
 downloaded=
 for attempt in 1 2 3; do
-    gh release download "$tag" --repo lpdfio/lpdf \
+    gh release download "$tag" --repo lpdfdev/lpdf \
         --pattern lpdf.js --pattern lpdf-web.js --pattern lpdf_bg.wasm --pattern THIRD_PARTY_LICENSES_ENGINE.txt \
         --pattern SHA256SUMS \
         --dir "$engine" --clobber && downloaded=1 && break
@@ -87,7 +87,7 @@ fi
 # esbuild bundles dist/browser.js with their glue.
 sdk=$(mktemp -d)
 trap 'rm -rf "$sdk"' EXIT
-git clone --quiet --depth 1 https://github.com/lpdfio/lpdf-js.git "$sdk"
+git clone --quiet --depth 1 https://github.com/lpdfdev/lpdf-js.git "$sdk"
 mkdir -p "$sdk/wasm"
 cp "$engine/lpdf.js" "$engine/lpdf-web.js" "$engine/lpdf_bg.wasm" "$sdk/wasm/"
 (cd "$sdk" && npm ci && npm run build)

@@ -1,4 +1,4 @@
-// Counts visits with OpenPanel. The pages of lpdf.io and its docs load this one file, with the OpenPanel client id in
+// Counts visits with OpenPanel. The pages of lpdf.dev and its docs load this one file, with the OpenPanel client id in
 // data-client-id of the tag. Plain JS, served as it is: the static pages have no build step.
 //
 // It is a classic script, so its names are wrapped in a function and stay out of the page's global scope.
@@ -7,9 +7,9 @@
 {
     // The one host that is counted. The same files go to the pre site and to prod, and lpdf.local serves them too, so
     // the check is made here, in the browser, and nothing is loaded or sent anywhere else. The prerender loads each
-    // page as lpdf.io but answers a request to any other host with nothing (docs-site/scripts/prerender-pages.mjs), so
+    // page as lpdf.dev but answers a request to any other host with nothing (docs-site/scripts/prerender-pages.mjs), so
     // a build counts no visit.
-    const COUNTED_HOST = 'lpdf.io';
+    const COUNTED_HOST = 'lpdf.dev';
 
     const OPENPANEL_SCRIPT_URL = 'https://openpanel.dev/op1.js';
 

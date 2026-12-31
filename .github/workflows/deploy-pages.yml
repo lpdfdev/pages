@@ -14,7 +14,7 @@ permissions:
 jobs:
   # The marketing pages are static, so the only thing built here is the docs, and what the pages
   # fill in with script is drawn into their HTML when the site is assembled. It is built once and
-  # the same files go to pre and then prod: what was looked at on pre.lpdf.io is what ships. The
+  # the same files go to pre and then prod: what was looked at on pre.lpdf.dev is what ships. The
   # docs carry the prod canonical address, like every other page, so nothing in them differs
   # between the two stages. A pull request runs every check and builds the site to prove it can;
   # only main uploads it and deploys. This job is the check main's ruleset requires.
@@ -63,16 +63,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          core_tag=$(gh api repos/lpdfio/lpdf/releases --jq 'map(select(.draft | not))[0].tag_name // empty')
+          core_tag=$(gh api repos/lpdfdev/lpdf/releases --jq 'map(select(.draft | not))[0].tag_name // empty')
           if [ -z "$core_tag" ]; then
-              echo "::error::No published release in lpdfio/lpdf to build the SDK against."
+              echo "::error::No published release in lpdfdev/lpdf to build the SDK against."
               exit 1
           fi
           echo "Building the SDK against core $core_tag"
           sdk="$RUNNER_TEMP/lpdf-js"
-          git clone --depth 1 https://github.com/lpdfio/lpdf-js.git "$sdk"
+          git clone --depth 1 https://github.com/lpdfdev/lpdf-js.git "$sdk"
           mkdir -p "$sdk/wasm"
-          gh release download "$core_tag" --repo lpdfio/lpdf \
+          gh release download "$core_tag" --repo lpdfdev/lpdf \
             --pattern lpdf.js --pattern lpdf-web.js --pattern lpdf_bg.wasm --dir "$sdk/wasm"
           npm ci --prefix "$sdk"
           npm run build --prefix "$sdk"
@@ -161,7 +161,7 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           personal_token: ${{ secrets.PAGES_PRE_TOKEN }}
-          external_repository: lpdfio/pages-pre
+          external_repository: lpdfdev/pages-pre
           publish_branch: gh-pages
           publish_dir: _site/
           force_orphan: true
