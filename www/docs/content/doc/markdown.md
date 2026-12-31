@@ -7,7 +7,7 @@ A `markdown` takes the place of a [layout](?p=doc/layout) in a [section](?p=doc/
   <markdown-content><![CDATA[
     # Release notes
 
-    Version 2 adds *Markdown* to **Lpdf**. See the [docs](https://lpdf.io).
+    Version 2 adds *Markdown* to **Lpdf**. See the [docs](https://lpdf.dev).
 
     - Faster layout
     - A `markdown` element
@@ -123,7 +123,7 @@ A rule is an element named after the Markdown it styles, and it takes the attrib
   <markdown-content><![CDATA[
     # A heading in blue
 
-    A paragraph with a [link](https://lpdf.io) in it.
+    A paragraph with a [link](https://lpdf.dev) in it.
 
     - A square bullet
     - Another
@@ -261,7 +261,7 @@ markdown line 5: the footnote [^2] has no definition; define it with [^2]: and i
 The builders have a `markdown` that holds `styles` and `content`, and the rules are `LMarkdown.h1()`, `LMarkdown.quote()`, `LMarkdown.hr()` and so on, in the language's case. A builder has no data binding, so the text is a string the program passes in. In Python the rule of struck-through text is `LMarkdown.del_`, since `del` is a keyword; in Java it is `LMarkdown.del`, as `del` is no keyword there.
 
 ```js
-import { L, LMarkdown, NoAttr } from '@lpdfio/lpdf'
+import { L, LMarkdown, NoAttr } from '@lpdfdev/lpdf'
 
 const document = L.document(NoAttr, [
   L.section(NoAttr, [

@@ -65,7 +65,7 @@ pdf = engine.render(xml, RenderOptions(data={
 ::: sdk java
 
 ```java
-import io.lpdf.RenderOptions;
+import dev.lpdf.RenderOptions;
 import java.util.List;
 import java.util.Map;
 

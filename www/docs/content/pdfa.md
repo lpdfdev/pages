@@ -77,7 +77,7 @@ A PDF/A file carries the date it was made, and the engine has no clock, so the r
 ::: sdk js
 
 ```javascript
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 import { writeFileSync } from 'node:fs'
 
 L.engine()
@@ -102,9 +102,9 @@ Path('report.pdf').write_bytes(pdf)
 ::: sdk java
 
 ```java
-import io.lpdf.EngineOptions;
-import io.lpdf.L;
-import io.lpdf.RenderOptions;
+import dev.lpdf.EngineOptions;
+import dev.lpdf.L;
+import dev.lpdf.RenderOptions;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;

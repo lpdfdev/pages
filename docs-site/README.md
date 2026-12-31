@@ -1,8 +1,8 @@
 # Lpdf docs on Starlight
 
 The Lpdf docs, built as a static site with [Starlight](https://starlight.astro.build/) and served at
-lpdf.io/docs. It reads the markdown in `../www/docs/content` and never changes it. The pages workflow builds it
-and deploys it with the rest of lpdf.io on every push to `main`; see *Deploy*.
+lpdf.dev/docs. It reads the markdown in `../www/docs/content` and never changes it. The pages workflow builds it
+and deploys it with the rest of lpdf.dev on every push to `main`; see *Deploy*.
 
 ## Commands
 
@@ -28,7 +28,7 @@ beside the rest of the site. Run `npm run build`, then reload; there is no serve
 
 `.github/workflows/deploy-pages.yml` builds this site once (`npm ci`, `npm run build`), assembles it with the
 static pages (`.github/assemble-site.sh`: `www/` with this build at `/docs` in place of `www/docs`), and ships
-the same files to pre (`pre.lpdf.io`) and then to prod (`lpdf.io`). `.github/set-stage.sh` sets each stage's
+the same files to pre (`pre.lpdf.dev`) and then to prod (`lpdf.dev`). `.github/set-stage.sh` sets each stage's
 portal URL and CNAME. Every push to `main` deploys, so a docs-only change ships without a core release.
 
 Each static page loads one script from `www/assets/js`, the one with what the page renders: `lpdf-pages.js` has the
@@ -55,7 +55,7 @@ in git, so it never shows the copy; run `assemble-site.sh` and serve its output 
 
 ## Guides
 
-The guides, served at lpdf.io/guides, are a second Starlight site in `guides/`. The docs are reference, laid out by
+The guides, served at lpdf.dev/guides, are a second Starlight site in `guides/`. The docs are reference, laid out by
 feature, and a guide is laid out by goal ("create a Factur-X invoice PDF from its XML"), so it has a site of its own, with
 the docs' header, theme and styles. It lives in this folder so that both sites use this one install of Astro and
 Starlight: a second install would load Starlight twice for the components it takes from the docs.
@@ -128,7 +128,7 @@ That check reads the files; `scripts/check-demo.mjs` runs them. *Build the site*
 opens the landing page in headless Chrome, scrolls the demo into view, and fails unless the example select is enabled,
 the editor holds the example and the viewer draws a page of its PDF. The demo loads its engine, its glue and the viewer
 from files beside its script, so a file that isn't where the code looks for it passes the first check and fails this
-one: a `browser.js` from lpdf-js `main` that looked for the engine in a `wasm/` folder went to lpdf.io that way. The
+one: a `browser.js` from lpdf-js `main` that looked for the engine in a `wasm/` folder went to lpdf.dev that way. The
 failure prints the demo's error and the requests that failed. Run it on an assembled site with
 `node scripts/check-demo.mjs <site-dir>`, or on `../www`; Chrome is the machine's own, or `CHROME_PATH`.
 
@@ -165,7 +165,7 @@ ignored by git:
   `../www/assets/js/lpdf-demo` that the demo on the site runs in the browser. Two checks stand behind the code. Each
   SDK's CI has the generator write the code of every fixture of core and of a document for every attribute and every
   value of an enumeration of the schema (one value of the others), builds it with the SDK and fails when it renders
-  another PDF than the XML (`scripts/check-codegen-sdk.mjs` in `lpdfio/lpdf`). It leaves out what the generator cannot
+  another PDF than the XML (`scripts/check-codegen-sdk.mjs` in `lpdfdev/lpdf`). It leaves out what the generator cannot
   write, which is data binding, and what the engine ignores. So a name an SDK lacks is found for
   nearly every attribute, not only where an example uses it. `npm run check` runs the JavaScript of every example here
   with the JS SDK and fails on the same terms (*Checking the examples*): only JavaScript, but these very examples,
@@ -185,7 +185,7 @@ those links.
 
 `scripts/check-examples.mjs` renders each XML block in `../www/docs/content` with the demo engine (`../www/assets/js/lpdf-demo`) and exits 1 if the engine rejects one. A partial snippet is wrapped in the elements it needs, chosen from its first element, and the images `logo`, `photo`, `avatar` and `watermark` are declared with a one-pixel placeholder. A font a snippet declares with a `src` is loaded with the site's Radley, each file it carries in its `attachments` gets a few placeholder bytes under its `ref` or name, so no `src` is read, or, for `factur-x.xml` and `xrechnung.xml`, the XML of an invoice that names its profile, and every render is dated, as PDF/A needs (`scripts/lib/doc-xml.mjs`). It proves the engine accepts the example and nothing more: an attribute the engine ignores still passes, so it does not replace reading a change against the schema.
 
-`scripts/check-codegen.mjs` takes the same examples and has the engine write their JavaScript, as the code tabs do. It runs that code with the JS SDK (`@lpdfio/lpdf`, a dev dependency, pinned to a release) and exits 1 if it renders another PDF than the XML, which is a tab that teaches the wrong thing. The SDK's own engine renders both, so the code generator is the only difference. An example the generator leaves as XML only is skipped. `LPDF_ENGINE_DIR=<folder with lpdf-web.js and lpdf_bg.wasm>` checks an engine that is not in the tree yet, such as `dist/web` of a core checkout (copy `lpdf.js` as `lpdf-web.js`). The released SDK has no element that came after it, so the docs of one fail this check until the dependency moves to the release that ships it: `LPDF_SDK_DIR=<folder of an SDK build>` checks them against another build, such as `repos/lpdf-js` of a core checkout, which is what `make check-pages-docs` there does. The deploy workflow does the same: it builds lpdf-js `main` against the engine of the newest core release, pre-releases included, so a build is not held until the SDK with a new element is published. The engine copy in the tree is what `check-examples` and the demo run, and the Engine refresh workflow keeps it current (*The engine copy*), so a docs PR for a newer element waits for that PR to merge and is then closed and reopened.
+`scripts/check-codegen.mjs` takes the same examples and has the engine write their JavaScript, as the code tabs do. It runs that code with the JS SDK (`@lpdfdev/lpdf`, a dev dependency, pinned to a release) and exits 1 if it renders another PDF than the XML, which is a tab that teaches the wrong thing. The SDK's own engine renders both, so the code generator is the only difference. An example the generator leaves as XML only is skipped. `LPDF_ENGINE_DIR=<folder with lpdf-web.js and lpdf_bg.wasm>` checks an engine that is not in the tree yet, such as `dist/web` of a core checkout (copy `lpdf.js` as `lpdf-web.js`). The released SDK has no element that came after it, so the docs of one fail this check until the dependency moves to the release that ships it: `LPDF_SDK_DIR=<folder of an SDK build>` checks them against another build, such as `repos/lpdf-js` of a core checkout, which is what `make check-pages-docs` there does. The deploy workflow does the same: it builds lpdf-js `main` against the engine of the newest core release, pre-releases included, so a build is not held until the SDK with a new element is published. The engine copy in the tree is what `check-examples` and the demo run, and the Engine refresh workflow keeps it current (*The engine copy*), so a docs PR for a newer element waits for that PR to merge and is then closed and reopened.
 
 ## The example pages
 
@@ -214,10 +214,10 @@ from the example with the engine in `../www/assets/js/lpdf-demo`, on every `npm 
 - `src/components/head.astro` and `src/scripts/search-hint.ts`: Starlight's head, with a script that puts the
   shortcut the search button shows (`⌘ K`) into its accessible name, which is only "Search" otherwise. The guides
   use it too.
-- `src/components/site-title.astro`: replaces Starlight's site title with the lpdf.io header lockup: the
+- `src/components/site-title.astro`: replaces Starlight's site title with the lpdf.dev header lockup: the
   mark at 24px, "Lpdf" in Radley (`src/fonts`), a "Docs" label and the code language picker.
 - `src/components/code-lang-select.astro`: the picker. It switches Starlight's synced tabs. A link can open
-  the docs in a language with `?sdk=js` (or `php`, `python`, `dotnet`, `java`, `xml`), as lpdf.io's footer does.
+  the docs in a language with `?sdk=js` (or `php`, `python`, `dotnet`, `java`, `xml`), as lpdf.dev's footer does.
 - `src/components/lang-links.astro`: replaces Starlight's social links with the picked language's registry
   and GitHub repository, or only the core repository for XML. Registry marks in `src/icons` are from Simple
   Icons, unmodified: CC0, except Packagist's (MIT) and Apache Maven's (Apache-2.0), which stands for Maven Central.
@@ -230,9 +230,9 @@ from the example with the engine in `../www/assets/js/lpdf-demo`, on every `npm 
   out from git at build time into `src/build-info.json`, which is generated and ignored. It needs the full history,
   so CI checks out with `fetch-depth: 0`; without it the revision is left out. The deploy jobs carry the revision in
   their names in the Actions run.
-- `src/components/theme-toggle.astro` and `theme-provider.astro`: the lpdf.io half-circle theme toggle in
+- `src/components/theme-toggle.astro` and `theme-provider.astro`: the lpdf.dev half-circle theme toggle in
   place of Starlight's three-way picker. Dark by default, no "follow the system" state, stored the way
-  lpdf.io stores it (`src/theme.ts`), so the choice carries between the site and the docs.
+  lpdf.dev stores it (`src/theme.ts`), so the choice carries between the site and the docs.
 - `src/styles/lpdf.css`: the neutral surfaces and greys, the accent tones and the brand orange, with their
   measured contrast.
 - `extra/index.mdx`: the landing page. It is written here, not in `www/docs/content`, and carries the redirect for

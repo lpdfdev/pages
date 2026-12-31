@@ -71,7 +71,7 @@ The passwords are options of the render call.
 ::: sdk js
 
 ```javascript
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 import { writeFileSync } from 'node:fs'
 
 L.engine()
@@ -95,8 +95,8 @@ Path('secret.pdf').write_bytes(pdf)
 ::: sdk java
 
 ```java
-import io.lpdf.L;
-import io.lpdf.RenderOptions;
+import dev.lpdf.L;
+import dev.lpdf.RenderOptions;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -141,7 +141,7 @@ A render that cannot have the passwords, such as a preview, asks by name to skip
 
 - In the SDKs, `skipEncryption: true` in JavaScript and PHP, `skip_encryption=True` in Python, `skipEncryption(true)` in Java, `SkipEncryption = true` in C#, on the same options as the passwords.
 - On the [command line](?p=install#command-line), `lpdf convert` takes `--skip-encryption`. It takes no passwords: a password on the command line shows to anyone on the machine.
-- The VS Code preview and the playground on lpdf.io skip it and say so. In VS Code, **Export PDF** asks for the passwords ([VS Code](?p=vscode#encrypted-export)).
+- The VS Code preview and the playground on lpdf.dev skip it and say so. In VS Code, **Export PDF** asks for the passwords ([VS Code](?p=vscode#encrypted-export)).
 
 ## Errors
 

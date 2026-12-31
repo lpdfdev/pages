@@ -1,6 +1,6 @@
 # License key
 
-A license key removes the Lpdf attribution line from the PDFs the engine makes. The engine works without one: the PDFs it makes are the same, with the line added. The [license](https://lpdf.io/license/) allows that for development, testing and evaluation, and for personal projects. An organization's production use needs a key at every tier: the free Community key, or the key of a paid license. A library or framework you build on Lpdf for other developers ships without a key: each of them sets their own.
+A license key removes the Lpdf attribution line from the PDFs the engine makes. The engine works without one: the PDFs it makes are the same, with the line added. The [license](https://lpdf.dev/license/) allows that for development, testing and evaluation, and for personal projects. An organization's production use needs a key at every tier: the free Community key, or the key of a paid license. A library or framework you build on Lpdf for other developers ships without a key: each of them sets their own.
 
 ## Set the key
 
@@ -9,7 +9,7 @@ Set the key on the engine after you create it, with `setLicenseKey` (`set_licens
 ::: sdk js
 
 ```javascript
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 
 const engine = L.engine()
 if (process.env.LPDF_LICENSE_KEY) engine.setLicenseKey(process.env.LPDF_LICENSE_KEY)
@@ -29,7 +29,7 @@ engine = L.engine().set_license_key(os.environ['LPDF_LICENSE_KEY'])
 ::: sdk java
 
 ```java
-import io.lpdf.L;
+import dev.lpdf.L;
 
 var engine = L.engine().setLicenseKey(System.getenv("LPDF_LICENSE_KEY"));
 ```
@@ -65,7 +65,7 @@ The JavaScript example sets the key only when the variable is set. In Python, Ja
 In the browser the key is the second argument of `initLpdf`. Leave it out, or pass an empty string, to render without one.
 
 ```javascript
-import { initLpdf } from '@lpdfio/lpdf/browser'
+import { initLpdf } from '@lpdfdev/lpdf/browser'
 
 const lpdf = await initLpdf(wasmUrl, licenseKey)
 ```
@@ -157,4 +157,4 @@ JavaScript returns an object, Python a dict and PHP an array, each with these na
 
 ## Get a key
 
-Community keys are free. Get a key from the [pricing page](https://lpdf.io/pricing/). The [license](https://lpdf.io/license/) says which tier a project uses.
+Community keys are free. Get a key from the [pricing page](https://lpdf.dev/pricing/). The [license](https://lpdf.dev/license/) says which tier a project uses.

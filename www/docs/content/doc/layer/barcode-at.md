@@ -45,7 +45,7 @@ With `hrt`, `height` is the whole barcode: the digits take the bottom 12pt of it
 
 ```xml
 <layer page="first">
-  <barcode-at type="qr" data="https://lpdf.io" anchor="bottom-right" x="-36pt" y="-36pt" width="72pt"/>
+  <barcode-at type="qr" data="https://lpdf.dev" anchor="bottom-right" x="-36pt" y="-36pt" width="72pt"/>
 </layer>
 ```
 
@@ -69,6 +69,6 @@ With `hrt`, `height` is the whole barcode: the digits take the bottom 12pt of it
 
 ```xml
 <layer>
-  <barcode-at type="qr" data="https://lpdf.io/pending" data-value="invoice.url" x="48pt" y="48pt" width="80pt"/>
+  <barcode-at type="qr" data="https://lpdf.dev/pending" data-value="invoice.url" x="48pt" y="48pt" width="80pt"/>
 </layer>
 ```

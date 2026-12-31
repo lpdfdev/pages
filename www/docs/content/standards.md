@@ -56,4 +56,4 @@ The other areas, and the page that covers each:
 - **Bookmarks, page labels and metadata:** [Bookmark](?p=doc/layout/bookmark), [Section, page numbers](?p=doc/section#page-numbers) and [All elements, meta](?p=xml/elements#meta).
 - **Render limits:** time and memory: [Installation, time limit](?p=install#time-limit) and [memory limit](?p=install#memory-limit).
 
-The complete list, with the version each feature came in and where each stops, is [FEATURES.md](https://github.com/lpdfio/lpdf/blob/main/FEATURES.md) in the Lpdf repository.
+The complete list, with the version each feature came in and where each stops, is [FEATURES.md](https://github.com/lpdfdev/lpdf/blob/main/FEATURES.md) in the Lpdf repository.

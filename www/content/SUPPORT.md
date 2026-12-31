@@ -12,16 +12,16 @@ This page describes the support that comes with each tier of the [Lpdf License](
 
 | Tier | Channel |
 |---|---|
-| Community | [GitHub Issues](https://github.com/lpdfio/lpdf/issues) and [Discussions](https://github.com/lpdfio/lpdf/discussions) on `lpdfio/lpdf`, for every SDK and the VS Code extension |
-| Professional | Email [support@lpdf.io](mailto:support@lpdf.io) from the address on your portal account |
-| Enterprise | Email [support@lpdf.io](mailto:support@lpdf.io); escalation contacts are agreed at purchase |
+| Community | [GitHub Issues](https://github.com/lpdfdev/lpdf/issues) and [Discussions](https://github.com/lpdfdev/lpdf/discussions) on `lpdfdev/lpdf`, for every SDK and the VS Code extension |
+| Professional | Email [support@lpdf.dev](mailto:support@lpdf.dev) from the address on your portal account |
+| Enterprise | Email [support@lpdf.dev](mailto:support@lpdf.dev); escalation contacts are agreed at purchase |
 
-Licensing, billing and account questions go to [license@lpdf.io](mailto:license@lpdf.io) at any tier,
+Licensing, billing and account questions go to [license@lpdf.dev](mailto:license@lpdf.dev) at any tier,
 including Community.
 
-**Security issues.** Email [support@lpdf.io](mailto:support@lpdf.io) with `SECURITY` at the start of
+**Security issues.** Email [support@lpdf.dev](mailto:support@lpdf.dev) with `SECURITY` at the start of
 the subject line, or open a
-[private vulnerability report](https://github.com/lpdfio/lpdf/security/advisories/new) on GitHub, at
+[private vulnerability report](https://github.com/lpdfdev/lpdf/security/advisories/new) on GitHub, at
 any tier including Community. Please do not open a public issue for a suspected vulnerability. We aim to acknowledge security reports within one business day.
 
 ---
@@ -72,7 +72,7 @@ answered; that is a description of how we work, not a promise.
   always answer a question about how to get a key
 
 Work that falls outside this scope — template development, integration work, custom features — is
-available separately. Ask at [license@lpdf.io](mailto:license@lpdf.io).
+available separately. Ask at [license@lpdf.dev](mailto:license@lpdf.dev).
 
 ---
 
@@ -115,7 +115,7 @@ agreement sets support terms, they replace this page for that licensee — inclu
 escalation path, named contact, or custom response targets.
 
 To discuss an Enterprise license or custom support terms, contact
-[enterprise@lpdf.io](mailto:enterprise@lpdf.io).
+[enterprise@lpdf.dev](mailto:enterprise@lpdf.dev).
 
 ---
 
@@ -129,6 +129,6 @@ license term already paid for.
 
 **Codesense LLC**
 Plano, Texas, United States
-[support@lpdf.io](mailto:support@lpdf.io)
+[support@lpdf.dev](mailto:support@lpdf.dev)
 
 See also: [Software License](/license/) · [Terms of Service](https://codesense.dev/terms/) · [Privacy Policy](https://codesense.dev/privacy/)

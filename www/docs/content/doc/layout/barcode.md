@@ -89,13 +89,13 @@ Scanners read the data as GS1 fields, from the FNC1 that starts the barcode. Bet
 ## QR code
 
 ```xml
-<barcode type="qr" data="https://lpdf.io" width="80pt"/>
+<barcode type="qr" data="https://lpdf.dev" width="80pt"/>
 ```
 
 ## QR with high error correction
 
 ```xml
-<barcode type="qr" data="https://lpdf.io/docs" height="100pt" ec="H"/>
+<barcode type="qr" data="https://lpdf.dev/docs" height="100pt" ec="H"/>
 ```
 
 ## Data Matrix
@@ -142,5 +142,5 @@ Scanners read the data as GS1 fields, from the FNC1 that starts the barcode. Bet
 `data-value` replaces the data the barcode encodes with the value at the path, and the `data` in the XML is what is encoded when no data is passed:
 
 ```xml
-<barcode type="qr" data="https://lpdf.io" data-value="invoice.url" width="80pt"/>
+<barcode type="qr" data="https://lpdf.dev" data-value="invoice.url" width="80pt"/>
 ```

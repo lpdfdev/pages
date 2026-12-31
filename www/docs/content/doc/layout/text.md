@@ -63,7 +63,7 @@ Use `span` children to apply different styles within a single text block.
 
 ```xml
 <text font-size="m">
-  See the <span href="https://lpdf.io" color="#1a73e8" underline="true">documentation</span>
+  See the <span href="https://lpdf.dev" color="#1a73e8" underline="true">documentation</span>
   for full details. Use <span font="Courier">monospace</span> for code.
 </text>
 ```

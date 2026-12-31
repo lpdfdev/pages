@@ -16,13 +16,13 @@ The examples in these docs are XML, and they work in every language: pass the XM
 ## Install
 
 ```bash
-npm install @lpdfio/lpdf
+npm install @lpdfdev/lpdf
 ```
 
 ## Create PDF
 
 ```javascript
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 import { writeFileSync } from 'node:fs'
 
 const xml = `<lpdf version="1">
@@ -46,17 +46,17 @@ engine.render(xml).then((pdf) => writeFileSync('hello.pdf', pdf))
 `render` returns a promise. The example is an ES module: save it as `hello.mjs`, or set `"type": "module"` in `package.json`. CommonJS loads the package with `require` and gets the same classes:
 
 ```javascript
-const { L } = require('@lpdfio/lpdf')
+const { L } = require('@lpdfdev/lpdf')
 ```
 
-From 0.28.1 the package loads either way. Earlier versions load with `require` only: an `import` of `@lpdfio/lpdf` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`. To render a file, read it into a string and pass that to `render`.
+The package loads either way. To render a file, read it into a string and pass that to `render`.
 
 ## Create PDF with code
 
 The same document, built with `L` instead of written as XML. `render` takes either one and makes the same PDF.
 
 ```javascript
-import { L, NoAttr } from '@lpdfio/lpdf'
+import { L, NoAttr } from '@lpdfdev/lpdf'
 import { writeFileSync } from 'node:fs'
 
 const doc = L.document({ size: 'A4' }, [
@@ -77,10 +77,10 @@ engine.render(doc).then((pdf) => writeFileSync('hello.pdf', pdf))
 
 ## Versioning
 
-The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.22.3` runs engine `0.22`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes, use a tilde range in `package.json`:
+The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.42.3` runs engine `0.42`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes, use a tilde range in `package.json`:
 
 ```json
-"@lpdfio/lpdf": "~0.22.0"
+"@lpdfdev/lpdf": "~0.42.0"
 ```
 
 :::
@@ -95,7 +95,7 @@ The first two numbers are the Lpdf engine, and the last number counts changes to
 ## Install
 
 ```bash
-pip install lpdfio-lpdf
+pip install lpdf
 ```
 
 ## Create PDF
@@ -156,10 +156,10 @@ A render releases the GIL, so renders on threads run in parallel: use a thread p
 
 ## Versioning
 
-The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.22.3` runs engine `0.22`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes:
+The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.42.3` runs engine `0.42`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes:
 
 ```bash
-pip install "lpdfio-lpdf~=0.22.0"
+pip install "lpdf~=0.42.0"
 ```
 
 :::
@@ -173,11 +173,11 @@ pip install "lpdfio-lpdf~=0.22.0"
 
 ## Install
 
-Maven, with the newest version on [Maven Central](https://central.sonatype.com/artifact/io.lpdf/lpdf) in place of `VERSION`:
+Maven, with the newest version on [Maven Central](https://central.sonatype.com/artifact/dev.lpdf/lpdf) in place of `VERSION`:
 
 ```xml
 <dependency>
-  <groupId>io.lpdf</groupId>
+  <groupId>dev.lpdf</groupId>
   <artifactId>lpdf</artifactId>
   <version>VERSION</version>
 </dependency>
@@ -186,13 +186,13 @@ Maven, with the newest version on [Maven Central](https://central.sonatype.com/a
 Gradle:
 
 ```kotlin
-implementation("io.lpdf:lpdf:VERSION")
+implementation("dev.lpdf:lpdf:VERSION")
 ```
 
 ## Create PDF
 
 ```java
-import io.lpdf.L;
+import dev.lpdf.L;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -227,11 +227,11 @@ To render a file, read it into a string with `Files.readString(Path.of("document
 The same document, built with `L` instead of written as XML. `render` takes either one and makes the same PDF.
 
 ```java
-import io.lpdf.*;
+import dev.lpdf.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import static io.lpdf.L.NoAttr;
+import static dev.lpdf.L.NoAttr;
 
 public class Hello {
     public static void main(String[] args) throws Exception {
@@ -261,17 +261,17 @@ An attribute class sets each attribute with a method of its name, `new TextAttr(
 
 ## Versioning
 
-The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.33.2` runs engine `0.33`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes, use a version range:
+The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.42.2` runs engine `0.42`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes, use a version range:
 
 ```xml
 <dependency>
-  <groupId>io.lpdf</groupId>
+  <groupId>dev.lpdf</groupId>
   <artifactId>lpdf</artifactId>
-  <version>[0.33.0,0.34.0)</version>
+  <version>[0.42.0,0.43.0)</version>
 </dependency>
 ```
 
-Gradle takes the same range: `implementation("io.lpdf:lpdf:[0.33.0,0.34.0)")`.
+Gradle takes the same range: `implementation("dev.lpdf:lpdf:[0.42.0,0.43.0)")`.
 
 :::
 
@@ -364,7 +364,7 @@ The first two numbers are the Lpdf engine, and the last number counts changes to
 ## Install
 
 ```bash
-composer require lpdfio/lpdf
+composer require lpdfdev/lpdf
 ```
 
 ## Create PDF
@@ -462,21 +462,21 @@ The time limit and the memory cap below hold through both, with the differences 
 
 ## Versioning
 
-The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.22.3` runs engine `0.22`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes:
+The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.42.3` runs engine `0.42`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes:
 
 ```bash
-composer require lpdfio/lpdf:~0.22.0
+composer require lpdfdev/lpdf:~0.42.0
 ```
 
 :::
 
 ## Command line
 
-The npm package has a command, `lpdf`, that renders a document to PDF and writes its code. It needs Node.js 20 or later, whatever language your app is in. `npx` runs it with no install, and `npm install -g @lpdfio/lpdf` puts `lpdf` on the `PATH`:
+The npm package has a command, `lpdf`, that renders a document to PDF and writes its code. It needs Node.js 20 or later, whatever language your app is in. `npx` runs it with no install, and `npm install -g @lpdfdev/lpdf` puts `lpdf` on the `PATH`:
 
 ```bash
-npx @lpdfio/lpdf convert --input invoice.xml --data invoice.json --output invoice.pdf
-npx @lpdfio/lpdf codegen --input invoice.xml --target dotnet --output Invoice.cs
+npx @lpdfdev/lpdf convert --input invoice.xml --data invoice.json --output invoice.pdf
+npx @lpdfdev/lpdf codegen --input invoice.xml --target dotnet --output Invoice.cs
 ```
 
 `convert` renders an XML file, a Markdown file, or each XML file of a folder:
@@ -507,10 +507,10 @@ The [Agent skill](?p=agent-skill) has an AI coding agent render with this comman
 
 ## JavaScript in a browser
 
-The JavaScript SDK renders in a web page through its browser entry, `@lpdfio/lpdf/browser`. Serve the engine, `lpdf_bg.wasm` from the package's `dist/wasm` folder, as a file of the site, and give its URL to `initLpdf` with the license key:
+The JavaScript SDK renders in a web page through its browser entry, `@lpdfdev/lpdf/browser`. Serve the engine, `lpdf_bg.wasm` from the package's `dist/wasm` folder, as a file of the site, and give its URL to `initLpdf` with the license key:
 
 ```javascript
-import { initLpdf } from '@lpdfio/lpdf/browser'
+import { initLpdf } from '@lpdfdev/lpdf/browser'
 
 const lpdf = await initLpdf('/assets/lpdf_bg.wasm', licenseKey)
 
@@ -534,7 +534,7 @@ A render stops after 5 seconds with the SDK's render error, which names the limi
 ::: sdk js
 
 ```javascript
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 
 const engine = L.engine({ timeout: 60 })
 ```
@@ -556,8 +556,8 @@ At its limit the render raises an `EngineException`. Renders on other threads go
 ::: sdk java
 
 ```java
-import io.lpdf.EngineOptions;
-import io.lpdf.L;
+import dev.lpdf.EngineOptions;
+import dev.lpdf.L;
 
 var engine = L.engine(new EngineOptions().timeout(60));
 ```
@@ -596,12 +596,12 @@ At its limit the render throws an `EngineException`. Through `wasmtime` its proc
 
 A render may allocate 1024 MB, which holds thousands of pages of text and tables. One that needs more stops with the SDK's render error, which names the cap: `the render needs more memory than its cap of 1024 MB: raise the cap in the engine's options, or render the document in smaller parts`. What counts is what the render allocates, the data it binds included. In the Python, Java, C# and PHP SDKs the fonts, images and files sent with a render count too; in JavaScript what is loaded on the engine before the render doesn't. There is no limit on the size of the XML or of a document built in code. `maxMemoryMb` on the engine sets another cap, a whole number of megabytes from 1 to 4096: lower in a small container, higher for a big document on a machine with the memory for it. 4096 is the most the engine can address as a 32-bit WebAssembly module, and PHP's native library keeps the same range. A stamp, a merge and a split have the same cap, and their error names them: `contract.pdf: the split needs more memory than its cap of 1024 MB: raise the cap in the engine's options, or split fewer pages at a time`. A render stopped at its cap leaves the engine as it was, and the next render runs as usual.
 
-If the engine crashes, by a fault in it or a render that runs out of memory before its cap stops it, the render fails with the same message in every SDK: `The engine crashed during the render. This is a bug in Lpdf, or the render ran out of memory before its cap stopped it: please report it with the document at https://github.com/lpdfio/lpdf/issues.` A stamp, a merge and a split that crash name themselves and ask for their PDFs: `The engine crashed during the split. This is a bug in Lpdf, or the split ran out of memory before its cap stopped it: please report it with the PDF at https://github.com/lpdfio/lpdf/issues.` The next render runs on a fresh engine. PHP's native library is the exception, below.
+If the engine crashes, by a fault in it or a render that runs out of memory before its cap stops it, the render fails with the same message in every SDK: `The engine crashed during the render. This is a bug in Lpdf, or the render ran out of memory before its cap stopped it: please report it with the document at https://github.com/lpdfdev/lpdf/issues.` A stamp, a merge and a split that crash name themselves and ask for their PDFs: `The engine crashed during the split. This is a bug in Lpdf, or the split ran out of memory before its cap stopped it: please report it with the PDF at https://github.com/lpdfdev/lpdf/issues.` The next render runs on a fresh engine. PHP's native library is the exception, below.
 
 ::: sdk js
 
 ```javascript
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 
 const engine = L.engine({ maxMemoryMb: 2048 })
 ```
@@ -623,8 +623,8 @@ Past the cap the render raises an `EngineException`. After a crash it is raised 
 ::: sdk java
 
 ```java
-import io.lpdf.EngineOptions;
-import io.lpdf.L;
+import dev.lpdf.EngineOptions;
+import dev.lpdf.L;
 
 var engine = L.engine(new EngineOptions().maxMemoryMb(2048));
 ```
@@ -677,7 +677,7 @@ A document built in code can name each word an attribute takes as a constant. Ev
 
 A constant is its word, so `Orientation.Landscape` and `'landscape'` are the same value, and the PDF is the same. A word that starts with a digit takes the last word of its constant's name in front, since no language accepts a name that starts with one: `Level2a` in `PdfALevel`, `Part1` in `PdfUaPart`, `Version4` in `PdfXVersion` and `Level0` to `Level8` in `Pdf417EcLevel`.
 
-In JavaScript the constants are exported by the package, `import { Orientation } from '@lpdfio/lpdf'`, in Python by `lpdf`, `from lpdf import Orientation`, and in Java by `io.lpdf`, which `import io.lpdf.*;` brings in. In C# and PHP each is in the namespace of the elements that take it, `Lpdf.Layout`, `Lpdf.Canvas`, `Lpdf.Kit` or `Lpdf.Engine`, and in `Lpdf.Shared` where more than one place takes it: `using Lpdf.Layout;` in C#, `use Lpdf\Layout\Paginate;` in PHP. The code tabs of these docs show the imports of each example.
+In JavaScript the constants are exported by the package, `import { Orientation } from '@lpdfdev/lpdf'`, in Python by `lpdf`, `from lpdf import Orientation`, and in Java by `dev.lpdf`, which `import dev.lpdf.*;` brings in. In C# and PHP each is in the namespace of the elements that take it, `Lpdf.Layout`, `Lpdf.Canvas`, `Lpdf.Kit` or `Lpdf.Engine`, and in `Lpdf.Shared` where more than one place takes it: `using Lpdf.Layout;` in C#, `use Lpdf\Layout\Paginate;` in PHP. The code tabs of these docs show the imports of each example.
 
 | Constant | Members | For |
 |---|---|---|

@@ -12,7 +12,7 @@ Give `split` the file, a name, which every error about it uses, and its bytes, a
 
 ```javascript
 import { readFile, writeFile } from 'node:fs/promises'
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 
 const engine = L.engine()
 
@@ -45,8 +45,8 @@ Path('contract-signature.pdf').write_bytes(signature_page)
 ::: sdk java
 
 ```java
-import io.lpdf.L;
-import io.lpdf.PdfSource;
+import dev.lpdf.L;
+import dev.lpdf.PdfSource;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -119,7 +119,7 @@ A scope is written as a stamp's `page` is:
 
 ```javascript
 import { readFile, writeFile } from 'node:fs/promises'
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 
 const engine = L.engine()
 
@@ -147,8 +147,8 @@ for i, letter in enumerate(letters, start=1):
 ::: sdk java
 
 ```java
-import io.lpdf.L;
-import io.lpdf.PdfSource;
+import dev.lpdf.L;
+import dev.lpdf.PdfSource;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;

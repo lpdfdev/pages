@@ -1,4 +1,4 @@
-import { L, NoAttr, LCrossIndustryInvoice } from '@lpdfio/lpdf'
+import { L, NoAttr, LCrossIndustryInvoice } from '@lpdfdev/lpdf'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 // The invoice's XML, as your accounting software wrote it. Any file name works.

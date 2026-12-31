@@ -12,7 +12,7 @@ Give `merge` the files in the order they are to print. Each is a name, which eve
 
 ```javascript
 import { readFile, writeFile } from 'node:fs/promises'
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 
 const engine = L.engine()
 
@@ -45,9 +45,9 @@ Path('contracts-to-print.pdf').write_bytes(merged)
 ::: sdk java
 
 ```java
-import io.lpdf.L;
-import io.lpdf.MergeOptions;
-import io.lpdf.PdfSource;
+import dev.lpdf.L;
+import dev.lpdf.MergeOptions;
+import dev.lpdf.PdfSource;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;

@@ -10,7 +10,7 @@ A stamp is a PNG, the pages it goes on, and a box. One call takes any number of 
 
 ```javascript
 import { readFile, writeFile } from 'node:fs/promises'
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 
 const engine = L.engine()
 
@@ -56,8 +56,8 @@ Path('contract-signed.pdf').write_bytes(signed)
 ::: sdk java
 
 ```java
-import io.lpdf.L;
-import io.lpdf.StampAttr;
+import dev.lpdf.L;
+import dev.lpdf.StampAttr;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -180,7 +180,7 @@ When the stamp matters more than the signature, such as a PAID stamp on a suppli
 
 ```javascript
 import { readFile, writeFile } from 'node:fs/promises'
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 
 const engine = L.engine()
 
@@ -215,9 +215,9 @@ Path('invoice-paid.pdf').write_bytes(stamped)
 ::: sdk java
 
 ```java
-import io.lpdf.L;
-import io.lpdf.StampAttr;
-import io.lpdf.StampOptions;
+import dev.lpdf.L;
+import dev.lpdf.StampAttr;
+import dev.lpdf.StampOptions;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -284,7 +284,7 @@ A stamp is not a digital signature either. A drawn signature or a seal shows a m
 
 Like a render, a stamp works without a license key. Each page it draws on gets the Lpdf attribution line, the mark and the name, once, however many stamps the page has. It goes in the page's top-right corner, where a render puts its line, and is drawn over the stamps and the page's content. Pages without a stamp get none.
 
-It links to lpdf.io, except on a tagged PDF. A free Community key removes it, and [License key](?p=license-key) shows how to set one.
+It links to lpdf.dev, except on a tagged PDF. A free Community key removes it, and [License key](?p=license-key) shows how to set one.
 
 ## Errors
 

@@ -69,8 +69,8 @@ if grep -qE '__PORTAL_URL__|__PAGES_URL__|__CODESENSE_URL__' "${bundles[@]}" || 
     exit 1
 fi
 # pre\.codesense\.dev finds my-pre.codesense.dev too
-if [ "$stage" = prod ] && { grep -qE 'pre\.codesense\.dev|pre\.lpdf\.io' "${bundles[@]}" "$site/CNAME" \
-        || grep -rqE 'pre\.codesense\.dev|pre\.lpdf\.io' "$site" --include='*.html'; }; then
+if [ "$stage" = prod ] && { grep -qE 'pre\.codesense\.dev|pre\.lpdf\.dev' "${bundles[@]}" "$site/CNAME" \
+        || grep -rqE 'pre\.codesense\.dev|pre\.lpdf\.dev' "$site" --include='*.html'; }; then
     echo "::error::the prod site refers to a pre host"
     exit 1
 fi
