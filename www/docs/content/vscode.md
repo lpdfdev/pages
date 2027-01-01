@@ -1,6 +1,6 @@
 # VS Code
 
-The Lpdf extension for VS Code is a PDF viewer, a PDF preview and export for Markdown files, a visual diff for PDFs, and an editor for Lpdf documents in XML with a live preview. It installs from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=lpdfdev.lpdf) or [Open VSX](https://open-vsx.org/extension/lpdfdev/lpdf), and everything it does runs on your machine.
+The Lpdf extension for VS Code is a PDF viewer, a PDF preview and export for Markdown files, a visual diff for PDFs, and an editor for Lpdf documents in XML with a live preview. It installs from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=lpdfdev.lpdf-vscode) or [Open VSX](https://open-vsx.org/extension/lpdfdev/lpdf-vscode), and everything it does runs on your machine.
 
 ## View PDFs
 
