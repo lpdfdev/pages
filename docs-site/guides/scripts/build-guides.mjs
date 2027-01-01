@@ -143,8 +143,8 @@ function languageSwitch(current, written)
 
 /** The VS Code extension's two listings: Microsoft's marketplace, and Open VSX, which VS Code's forks (VSCodium, Cursor) read. */
 const EXTENSION = {
-    marketplace: 'https://marketplace.visualstudio.com/items?itemName=lpdfdev.lpdf',
-    openVsx: 'https://open-vsx.org/extension/lpdfdev/lpdf',
+    marketplace: 'https://marketplace.visualstudio.com/items?itemName=lpdfdev.lpdf-vscode',
+    openVsx: 'https://open-vsx.org/extension/lpdfdev/lpdf-vscode',
 };
 
 /**
