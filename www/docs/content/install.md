@@ -95,7 +95,7 @@ The first two numbers are the Lpdf engine, and the last number counts changes to
 ## Install
 
 ```bash
-pip install lpdf
+pip install lpdfdev-lpdf
 ```
 
 ## Create PDF
@@ -159,7 +159,7 @@ A render releases the GIL, so renders on threads run in parallel: use a thread p
 The first two numbers are the Lpdf engine, and the last number counts changes to this package only. `0.42.3` runs engine `0.42`. Every engine release publishes all SDKs at `X.Y.0`, so the same `X.Y` means the same engine in every language. To stay on one engine and still get package fixes:
 
 ```bash
-pip install "lpdf~=0.42.0"
+pip install "lpdfdev-lpdf~=0.42.0"
 ```
 
 :::

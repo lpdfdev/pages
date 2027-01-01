@@ -31,10 +31,10 @@ A Factur-X invoice, called ZUGFeRD in Germany, is one PDF that holds an invoice 
   ```sh
   python3 -m venv .venv
   source .venv/bin/activate    # on Windows: .venv\Scripts\activate
-  pip install lpdf
+  pip install lpdfdev-lpdf
   ```
 
-  Or `pip install -r requirements.txt`, with [requirements.txt](../files/python/requirements.txt), which pins 0.42.0.
+  Or `pip install -r requirements.txt`, with [requirements.txt](../files/python/requirements.txt), which pins 0.42.1.
 :::
 
 ::: sdk java
