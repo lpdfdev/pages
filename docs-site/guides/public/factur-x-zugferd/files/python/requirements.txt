@@ -1,1 +1,1 @@
-lpdf==0.42.0
+lpdfdev-lpdf==0.42.1

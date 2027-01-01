@@ -32,7 +32,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
  */
 const SDKS = [
     { id: 'js', slug: 'javascript', language: 'JavaScript', repo: 'https://github.com/lpdfdev/lpdf-js', registry: { name: 'npm', url: 'https://www.npmjs.com/package/@lpdfdev/lpdf' }, names: { createdOn: 'createdOn', invoiceMap: 'invoiceMap', generatePdf: 'generatePdf' } },
-    { id: 'python', slug: 'python', language: 'Python', repo: 'https://github.com/lpdfdev/lpdf-python', registry: { name: 'PyPI', url: 'https://pypi.org/project/lpdf/' }, names: { createdOn: 'created_on', invoiceMap: 'invoice_map', generatePdf: 'generate_pdf' } },
+    { id: 'python', slug: 'python', language: 'Python', repo: 'https://github.com/lpdfdev/lpdf-python', registry: { name: 'PyPI', url: 'https://pypi.org/project/lpdfdev-lpdf/' }, names: { createdOn: 'created_on', invoiceMap: 'invoice_map', generatePdf: 'generate_pdf' } },
     { id: 'java', slug: 'java', language: 'Java', repo: 'https://github.com/lpdfdev/lpdf-java', registry: { name: 'Maven Central', url: 'https://central.sonatype.com/artifact/dev.lpdf/lpdf' }, names: { createdOn: 'createdOn', invoiceMap: 'invoiceMap', generatePdf: 'generatePdf' } },
     { id: 'dotnet', slug: 'csharp', language: 'C#', repo: 'https://github.com/lpdfdev/lpdf-dotnet', registry: { name: 'NuGet', url: 'https://www.nuget.org/packages/Lpdf' }, names: { createdOn: 'CreatedOn', invoiceMap: 'InvoiceMap', generatePdf: 'GeneratePdf' } },
     { id: 'php', slug: 'php', language: 'PHP', repo: 'https://github.com/lpdfdev/lpdf-php', registry: { name: 'Packagist', url: 'https://packagist.org/packages/lpdfdev/lpdf' }, names: { createdOn: 'createdOn', invoiceMap: 'invoiceMap', generatePdf: 'generatePdf' } },

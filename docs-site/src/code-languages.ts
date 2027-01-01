@@ -29,7 +29,7 @@ export const CODE_LANGUAGES: CodeLanguage[] = [
         id: 'python',
         label: 'Python',
         github: 'https://github.com/lpdfdev/lpdf-python',
-        registry: { name: 'PyPI', url: 'https://pypi.org/project/lpdf/' },
+        registry: { name: 'PyPI', url: 'https://pypi.org/project/lpdfdev-lpdf/' },
     },
     {
         id: 'java',
